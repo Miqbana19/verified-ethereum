@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Proof drafted and assembled by Muse Spark (Meta AI) following the ethpq agent guide route (verified-ethereum track, small novel lemma spec). No local Lean toolchain was run; verification is by the hosted preflight and worker.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x926a97f051b6c284f4c0bee5b701ce3a4818bccd"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins five clauses about busRowOf, the row function tableTabA evaluates bus forms against: (1) for i < width, busRowOf cols base width x i equals ofK of entry x of global column base + i (0 for a missing column or row); (2) for width <= i it is exactly 0, no column read; (3) at width 0 the row is zero at every local column; (4) shifting the base by one equals shifting the local column by one inside a width one larger; (5) widening the table does not change readings already inside both widths.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-busrowof-exact-spec.json",
+    "kind": "formal",
+    "reproduce": "Open the PR and comment Open-Mathematics-Check as the PR author for the hosted static preflight; the signed claim then queues hosted Lean verification of the artifact bundle."
+  },
+  "kind": "lemma",
+  "limitations": "Row-reading specification only: this result pins exactly which global column and row busRowOf reads inside the width and that it is zero past the width. It does not prove anything about the bus balance, the fingerprint, or tableTabA leaves built from this row.",
+  "novelty": "Candidate review dated 2026-12-13: GitHub code search for busRowOf in MuncleUscles/verified-ethereum returned 0 hits; a local grep of every research/submissions and research/artifacts file on the research branch (543 submissions) also returned 0 files mentioning busRowOf, and none of the 100 open PR titles mentions it. The pinned upstream defines busRowOf in formal/Statement/Prover/Bus.lean lines 46-49 and uses it in tableTabA to evaluate bus forms against a table row. This contribution packages its exact in-width reading, zero padding at or past the width, zero row at width 0, base/width shift law, and stability under widening into one theorem. The searches are evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean#L46-L61",
+      "relationship": "Pinned upstream definition of busRowOf and its use in tableTabA, where bus forms are evaluated against this row function. The artifact uses the definition directly and formalizes its exact in-width reading, zero padding, shift law, and widening stability."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Candidate review dated 2026-12-13: GitHub code search for busRowOf in MuncleUscles/verified-ethereum returned 0 hits; a local grep of every research/submissions and research/artifacts file on the research branch (543 submissions) also returned 0 files mentioning busRowOf, and none of the 100 open PR titles mentions it. The pinned upstream defines busRowOf in formal/Statement/Prover/Bus.lean lines 46-49 and uses it in tableTabA to evaluate bus forms against a table row. This contribution packages its exact in-width reading, zero padding at or past the width, zero row at width 0, base/width shift law, and stability under widening into one theorem. The searches are evidence from that dated review, not a claim that all related literature or unpublished work has been exhausted.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the busRowOf definition in formal/Statement/Prover/Bus.lean L46-L49.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Prover/Bus.lean#L46-L61",
+        "relationship": "The theorem uses the pinned busRowOf definition directly and formalizes its exact row-reading contract.",
+        "title": "Pinned leanVM prover busRowOf row function and tableTabA use"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM prover bus conformance: busRowOf exact row specification.",
+  "schema_version": 3,
+  "title": "leanVM busRowOf exact: in-width column reading, zero past width, base/width shift law"
+}
