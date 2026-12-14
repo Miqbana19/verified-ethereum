@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Proof drafted by Muse Spark following the ethpq guide with an added merit screen after PR #1304 was rejected as helper-only. No local Lean toolchain or Docker was available; verification is by hosted preflight and the hosted Lean worker after signed claim.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x926a97f051b6c284f4c0bee5b701ce3a4818bccd"
+  },
+  "claim": "Over pinned leanVM, LeanDa.encodeRow is systematic and injective: for every payload p and every codeword position b below 2^13, encodeRow p b equals p at b, and Function.Injective encodeRow. Proof core: Lagrange basis is a Kronecker delta on payload points, using distinctness of nodes point a = K.ofBits a in GF(2^64) and characteristic two.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-leanda-encoderow-systematic-fiber.json",
+    "kind": "formal",
+    "reproduce": "Open the PR and comment Open-Mathematics-Check as the PR author for hosted static preflight; the signed claim then queues hosted Lean verification."
+  },
+  "kind": "lemma",
+  "limitations": "Single-row systematic/fiber law only. It does not prove encodeMatrix cell layout, Merkle commitment, membership soundness, or NTT conformance.",
+  "novelty": "Candidate review 2026-12-14: fresh open-PR titles #2001-#2166 contain no encodeRow/encodeMatrix/lagrange systematic or fiber claim; local submissions mentioning encodeRow are NTT conformance (leanvm-da-encode-rows) which does not state systematicity or injectivity of encodeRow itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/main/formal/Statement/LeanDa.lean",
+      "relationship": "Pinned upstream definitions of lagrangeBasis, encodeRow and encodeMatrix; systematicity is asserted in comments but not proved as a theorem there."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Merit-screened candidate after PR #1304 helper-only rejection: exact spec plus structural fiber law, obstacle is node distinctness in GF(2^64) plus characteristic-two delta.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned leanVM supplies lagrangeBasis/encodeRow definitions in formal/Statement/LeanDa.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanDa.lean",
+        "relationship": "Theorem uses pinned encodeRow definition directly.",
+        "title": "Pinned LeanDA encodeRow"
+      }
+    ]
+  },
+  "research_direction": "LeanDA erasure code systematic encoding and fiber uniqueness.",
+  "schema_version": 3,
+  "title": "LeanDA encodeRow systematic + fiber: first half is payload, encoding injective"
+}
